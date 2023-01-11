@@ -96,7 +96,7 @@ package.Add(2, myArtifact1, myArtifact2);
 Package module presents Package Service, which performs package loading, saving & extracting
 ```js
 // Get service
-NPackageService* service = Service<NPackageService>();
+SPackageService* service = Service<SPackageService>();
 
 // Loads package (Would attempt to load Data\MyGame.package)
 service->LoadPackage("MyGame");
