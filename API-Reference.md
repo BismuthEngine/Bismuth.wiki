@@ -8,8 +8,53 @@
 ***
 
 ## Reference
+### Objects
+```js
+import Object;
+```
+
+Objects are main part of engine's functionality. They represent assets, actors, data types, game saves, components.
+Objects may be attached to a parent. Objects with same parent are siblings.
+
+#### Creation
+New object must have unique name within it's siblings, and can be initiated anywhere in code.
+```js
+NCustomObject* object = CreateObject<NCustomObject>("Unique_Name");
+```
+#### Destruction
+Naturally you should not destroy object, but free all references to it, so it would be Garbage Collected.
+If you want to force Garbage Collection, you may invoke destruction method, that would set flag for it.
+It won't work, if object was never registered withing garbage collector.
+```js
+object->MarkPendingDestroy();
+```
+
+***
+
+### Services
+```js
+import Services;
+```
+
+Services allow you to store global states, accessible from any part of the engine.
+
+#### Service
+Individual service is a structure, which contains basic registration details, and logic for service itself.
+##### Registration
+You register service from anywhere, but it's recommended to do it from main module entry point (**SModuleEntry**), upon Initialization
+```js
+SServiceManager::Get().Register<SCustomService>();
+```
+##### Access
+You may access service from any point of your project.
+```js
+SCustomService* myService = Service<SCustomService>();
+```
+
+***
+
 ### Packages & Artifacts
-```c++
+```js
 import Package;
 ```
 
@@ -39,8 +84,8 @@ SArtifact myArtifact2;
 
 SPackage package;
 
-// SPackage::Add(SArtifact&, ...)
-package.Add(myArtifact1, myArtifact2);
+// SPackage::Add(unsigned int count, ...)
+package.Add(2, myArtifact1, myArtifact2);
 ```
 
 #### Reader/Writer
