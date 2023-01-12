@@ -48,6 +48,47 @@ class NMyObject : public NObject
 ***
 
 ## Reference
+### Containers
+Bismuth exposes few containers that you can use instead of C++ STL.
+
+#### TArray
+```js
+// Initialize array
+TArray<int> array = {5, 10, 20};
+
+// Add element
+array.Add(40);
+
+// Remove element at index 1
+array.Remove(1);
+
+// Get array's length, expected to be 3
+array.Length();
+
+// Get array's capacity before reallocation, expected to be 4
+array.Capacity();
+```
+#### TMap
+```js
+// Create map instance
+TMap<int, bool> map;
+
+// Set elements
+map.Set(0, true);
+map.Set(1, false);
+
+// Remove element at key '0'
+map.Remove(0);
+
+// Get array's length, expected to be 1
+map.Length();
+
+// Get array's capacity before reallocation, expected to be 2
+map.Capacity();
+```
+
+***
+
 ### Objects
 ```js
 import Object;
