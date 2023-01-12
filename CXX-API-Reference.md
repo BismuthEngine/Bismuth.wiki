@@ -48,6 +48,29 @@ class NMyObject : public NObject
 ***
 
 ## Reference
+### Logging
+```js
+import Log;
+```
+To print messages to the system and editor's console, static Logger class is used.
+
+```js
+// [LOG] Main: Hello, world!
+Logger::Log("Main", "Hello, world!");
+
+// You may use variadic variables to add variables
+// [LOG] SomeModule: Delay is 10s
+Logger::Log("SomeModule", "Delay is: %ds", time);
+
+// [WARN] Init: Couldn't initialize something
+Logger::Warning("Init", "Couldn't initialize something");
+
+// [ERROR] Cook: Couldn't cook asset
+Logger::Error("Cook", "Couldn't cook asset");
+```
+
+***
+
 ### Containers
 Bismuth exposes few containers that you can use instead of C++ STL.
 
@@ -184,4 +207,29 @@ service->LoadPackage("MyGame");
 
 // Loads object (Would attempt to load from loaded packages first, then from Data\SomeFolder\MyAsset.artifact)
 service->LoadObject("SomeFolder/MyAsset");
+```
+
+***
+
+### Assets
+```js
+import AssetManager;
+```
+Assets are presented by instances of NObjects and are accessable from Asset Manager
+
+To address an asset, a Virtual File System path is used.
+Asset Manager is being populated when asset is loaded.
+Asset loading is performed from Package Service's mounted points.
+
+#### Get asset & state
+```js
+// Get asset manager
+SAssetManager* assetManager = Service<SAssetManager>();
+
+// Get asset by path
+assetManager->Get("Sprites/CloudAtlas");
+
+// Sync & Async load (Would return object if already loaded)
+assetManager->LoadAsync("Sprites/CloudAtlas");
+assetManager->Load("Sprites/CloudAtlas");
 ```
