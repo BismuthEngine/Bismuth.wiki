@@ -24,7 +24,7 @@ public:
 };
 
 // Register NMyObject to ObjectFactory
-const ObjectBase* NMyObject ::prototype = DefferedBismuthStaticObjectRegister<NMyObject>();
+const ObjectBase* NMyObject::prototype = DefferedBismuthStaticObjectRegister<NMyObject>();
 ```
 #### Automatic
 ```js
