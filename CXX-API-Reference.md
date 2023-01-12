@@ -1,6 +1,46 @@
 # C++ API
 ## General
 
+### Class Declaration
+Class creation doesn't have any strict guidelines. 
+You can make class accessible in editor, or C++-Only.
+
+Bismuth engine includes mechanism, called Static Object Prototype, which allows engine & editor always have access to class, it's metadata and fields/methods.
+You can create Static Object Prototype manually or let Build Tools to create them for you(Automatic registration is always recommended)
+#### Manual
+```js
+export module MyGame:MyObject;
+
+import Object;
+
+export
+class NMyObject : public NObject 
+{
+protected:
+    static inline SString className = "Object";
+    static const ObjectBase* prototype;
+public:
+    // Whatever
+};
+
+// Register NMyObject to ObjectFactory
+const ObjectBase* NMyObject ::prototype = DefferedBismuthStaticObjectRegister<NMyObject>();
+```
+#### Automatic
+```js
+export module MyGame:MyObject;
+
+import Object;
+
+// This pragma guarantees to modify module file with boilerplate showed higher
+#pragma BismuthClass()
+export
+class NMyObject : public NObject 
+{
+    // Whatever
+};
+```
+
 ***
 
 ## Cycle
