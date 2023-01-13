@@ -1,6 +1,16 @@
 # C++ API
 ## General
 
+### Predefined Macros
+Bismuth Build Tools defined PLATFORM_{plarform_name} for each compiled platform
+```js
+AnyPC -> PLATFORM_PC
+
+OS: WINDOWS -> PLATFORM_WINDOWS
+    UNIX/LINUX -> PLATFORM_LINUX
+    MACOS -> PLATFORM_MAC
+```
+
 ### Class Declaration
 Class creation doesn't have any strict guidelines. 
 You can make class accessible in editor, or C++-Only.
