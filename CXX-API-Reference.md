@@ -45,6 +45,18 @@ class NMyObject : public NObject
 
 ## Cycle
 
+### World Context
+Naturally, World Contexts are registered by Mixture Viewports, that render worlds & display framebuffer.
+World Contexts are accessible via `GlobalEngine->WorldContexts[index]`.
+Bismuth Engine guarantees, that GlobalEngine->WorldContexts[0] is first ever registered context and belongs to main game world, doesn't matter if you are in editor, or not.
+
+World Context consists of: 
+> NWorld* world
+>
+> SSodiumImage* framebuffer
+>
+> MCanvas* rootWidget
+
 ***
 
 ## Reference
@@ -134,6 +146,30 @@ object->MarkPendingDestroy();
 ```
 
 ***
+
+### Worlds
+```js
+import World;
+```
+World is a container object for Actors.
+Naturally World is created in editor and loaded by GlobalEngine into WorldContext containing data for worlds.
+
+#### Changing world
+To travel from one world to other, you may use Engine::OpenLevel(NWorld*) method. Remember, that this method only loads level for WorldContexts[0], if exists. If you have multiple viewports with multiple worlds, you may use Engine::RequestWorldChangeForContext(const SWorldContext&, NWorld*).
+```js
+// Open game world (Synchronous Loading, if not loaded already)
+GlobalEngine->OpenWorld("Path/To/World");
+
+// Change world for specified world context (Manual level loading)
+const SWorldContext& context = GlobalEngine->WorldContexts[2];
+NWorld* newWorld = Service<SAssetManager>()->LoadObject("Path/To/World");
+GlobalEngine->RequestWorldChangeForContext(context, );
+```
+
+#### World 
+
+***
+
 
 ### Services
 ```js
