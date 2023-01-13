@@ -50,12 +50,13 @@ Naturally, World Contexts are registered by Mixture Viewports, that render world
 World Contexts are accessible via `GlobalEngine->WorldContexts[index]`.
 Bismuth Engine guarantees, that GlobalEngine->WorldContexts[0] is first ever registered context and belongs to main game world, doesn't matter if you are in editor, or not.
 
-World Context consists of: 
-> NWorld* world
->
-> SSodiumImage* framebuffer
->
-> MCanvas* rootWidget
+```js
+struct WorldContext {
+    NWorld* world;
+    SSodiumImage* framebuffer;
+    MCanvas* rootWidget;
+};
+```
 
 ***
 
