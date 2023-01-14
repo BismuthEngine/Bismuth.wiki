@@ -15,9 +15,19 @@ OS: WINDOWS -> PLATFORM_WINDOWS
 Class creation doesn't have any strict guidelines. 
 You can make class accessible in editor, or C++-Only.
 
+#### Concepts
+Bismuth Objects present some constrants for templates.
+```js
+// This object type must have static variables(className, prototype) & be derived from NObject
+template <BismuthObject ObjectType>
+// This object type must be Bismuth Object and derived from other NObject-derived class
+template <BismuthObjectDerived<NOtherObject> ObjectType>
+```
+
+#### Registration
 Bismuth engine includes mechanism, called Static Object Prototype, which allows engine & editor always have access to class, it's metadata and fields/methods.
 You can create Static Object Prototype manually or let Build Tools to create them for you(Automatic registration is always recommended)
-#### Manual
+##### Manual
 ```js
 export module MyGame:MyObject;
 
@@ -36,7 +46,7 @@ public:
 // Register NMyObject to ObjectFactory
 const ObjectBase* NMyObject::prototype = DefferedBismuthStaticObjectRegister<NMyObject>();
 ```
-#### Automatic
+##### Automatic
 ```js
 export module MyGame:MyObject;
 
