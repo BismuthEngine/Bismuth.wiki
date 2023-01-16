@@ -168,6 +168,40 @@ object->MarkPendingDestroy();
 
 ***
 
+### Actors
+```js
+import Actor;
+```
+Actors are key objects for gameplay, as they are what can be placed into the world
+Each actor comes through these stages:
+> **Constructor()**
+>
+> **Start()**
+>
+> **Tick()**
+
+Actors registration works the same, as objects'.
+
+```js
+#pragma BismuthClass()
+class NMyActor : public NActor {
+protected:
+    NSomeComponent* SomeComponent;
+public:
+    NMyActor() 
+    {
+        SomeComponent = CreateComponent<NSomeComponent>("Unique Name");
+    }
+
+    virtual void Tick(float deltaTime) override 
+    {
+        // Some tick code
+    }
+};
+```
+
+***
+
 ### Worlds
 ```js
 import World;
