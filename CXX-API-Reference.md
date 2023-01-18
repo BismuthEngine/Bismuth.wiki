@@ -85,21 +85,25 @@ struct WorldContext {
 ```js
 import Log;
 ```
-To print messages to the system and editor's console, static Logger class is used.
+To print messages to the system and editor's console, Bismuth provides Log Service.
 
 ```js
+import Services;
+
+SLogService* logger = Service<SLogService>();
+
 // [LOG] Main: Hello, world!
-Logger::Log("Main", "Hello, world!");
+logger->Log("Main", "Hello, world!");
 
 // You may use variadic variables to add variables
 // [LOG] SomeModule: Delay is 10s
-Logger::Log("SomeModule", "Delay is: %ds", time);
+logger->Log("SomeModule", "Delay is: %ds", time);
 
 // [WARN] Init: Couldn't initialize something
-Logger::Warning("Init", "Couldn't initialize something");
+logger->Warning("Init", "Couldn't initialize something");
 
 // [ERROR] Cook: Couldn't cook asset
-Logger::Error("Cook", "Couldn't cook asset");
+logger->Error("Cook", "Couldn't cook asset");
 ```
 
 ***
