@@ -108,6 +108,32 @@ logger->Error("Cook", "Couldn't cook asset");
 
 ***
 
+### Modules
+```js
+import Module;
+```
+Module entries would always be instantiated and added into application life-cycle before entry point.
+
+```js
+import Module;
+
+class CustomModuleEntry : public ModuleEntry {
+public:
+  static const bool bRegistered;
+};
+
+const bool CustomModuleEntry::bRegistered = DefferedBismuthModuleRegister<CustomModuleEntry>();
+
+```
+Methods:
+```js
+virtual void Initialize();
+virtual void Deinitialize();
+```
+
+***
+
+
 ### Containers
 Bismuth exposes few containers that you can use instead of C++ STL.
 
